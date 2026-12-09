@@ -1,0 +1,25 @@
+# ============================================================
+# Phase 15 & 19 Secure Code Execution Sandbox Runner
+# Minimal Alpine container with Python & Node.js
+# Non-root user, dropped privileges, isolated environment
+# ============================================================
+FROM alpine:3.20
+
+# Install minimal language runtimes without build toolchains
+RUN apk update && \
+    apk add --no-cache python3 nodejs && \
+    rm -rf /var/cache/apk/* /tmp/*
+
+# Create dedicated unprivileged sandbox user
+RUN addgroup -g 1001 -S sandbox && \
+    adduser -u 1001 -S sandbox -G sandbox -s /sbin/nologin
+
+# Create restricted working directory
+WORKDIR /sandbox
+RUN chown -R sandbox:sandbox /sandbox && chmod 755 /sandbox
+
+# Switch to non-root user permanently
+USER sandbox:sandbox
+
+# Default command
+CMD ["sh"]

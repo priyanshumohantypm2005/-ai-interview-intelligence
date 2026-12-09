@@ -1,0 +1,102 @@
+# ============================================================
+# AI Interview Intelligence & Coaching Platform - .gitignore
+# ============================================================
+
+# --- Python & Virtual Environments ---
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Python Testing & Quality Tools ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+
+# --- Node & Frontend ---
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.tsbuildinfo
+.npm
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Environment & Secrets ---
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+!.env.example
+
+# --- IDE & Editor Artifacts ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# --- Operating System Files ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# --- Runtime & Storage Dirs ---
+logs/
+tmp/
+temp/
+uploads/
+generated/
+storage/
+media/
+
+# Temporary browser QA profiles
+.chrome_temp_profile*/
+
+
+# Local browser QA scripts and results
+qa_browser_*.mjs
+test_cdp.mjs
+browser_qa_results*.json
+phase18_performance_results.json
+.github/workflows/cd.yml
+
