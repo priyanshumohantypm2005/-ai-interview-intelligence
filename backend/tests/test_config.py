@@ -29,6 +29,13 @@ def test_settings_cors_origins_parsing():
     assert s3.CORS_ORIGINS == ["http://gamma.com"]
 
 
+def test_settings_cors_origins_from_env(monkeypatch):
+    """Verify CORS_ORIGINS parses cleanly from EnvSettingsSource when supplied as a JSON array string."""
+    monkeypatch.setenv("CORS_ORIGINS", '["https://ai-interview-frontend.onrender.com"]')
+    env_settings = Settings(_env_file=None)
+    assert env_settings.CORS_ORIGINS == ["https://ai-interview-frontend.onrender.com"]
+
+
 def test_settings_database_url_normalization():
     """Verify central normalization of PostgreSQL and SQLite connection strings to async drivers."""
     # Standard postgresql:// -> postgresql+asyncpg://

@@ -55,10 +55,11 @@ services:
       - key: JWT_SECRET_KEY
         generateValue: true
       # Static sites do not support private-network host references and fromService does not support property: url.
+      # Pydantic Settings parses list[str] env vars as JSON; keep CORS_ORIGINS as a JSON array string.
       # If Render assigns a suffixed subdomain after static site creation, update CORS_ORIGINS manually in
-      # Render Dashboard (ai-interview-backend -> Environment -> CORS_ORIGINS) to that exact https:// URL.
+      # Render Dashboard (ai-interview-backend -> Environment -> CORS_ORIGINS) as ["https://<assigned-subdomain>"].
       - key: CORS_ORIGINS
-        value: https://ai-interview-frontend.onrender.com
+        value: '["https://ai-interview-frontend.onrender.com"]'
 
   # ------------------------------------------------------------
   # 2. Frontend Static Site (React 18 / Vite / TypeScript)
